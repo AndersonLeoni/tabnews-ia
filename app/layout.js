@@ -1,8 +1,8 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Ritmo — um passo de cada vez',
-  description: 'Um espaço simples para organizar o dia e manter o foco, uma tarefa de cada vez.',
+  title: 'Ritmo — Em construção',
+  description: 'Estamos reformulando a página inicial do Ritmo.',
 };
 
 export default function RootLayout({ children }) {
