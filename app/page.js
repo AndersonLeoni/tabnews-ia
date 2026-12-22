@@ -1,34 +1,14 @@
-'use client';
+import { getImageProps } from 'next/image';
+import illustration from '../public/demolicao.webp';
+import Celebration from './celebration';
 
-import { useEffect, useState } from 'react';
-import Confetti from 'react-confetti';
-
-function Celebration() {
-  const [size, setSize] = useState(null);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    function resize() {
-      setSize({ width: window.innerWidth, height: window.innerHeight });
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-    return () => window.removeEventListener('resize', resize);
-  }, []);
-
-  return size && (
-    <Confetti
-      {...size}
-      aria-hidden="true"
-      style={{ position: 'fixed' }}
-      recycle={false}
-      numberOfPieces={180}
-      colors={['#477c68', '#ffb523', '#ff7645', '#77bdad', '#8c83de']}
-    />
-  );
-}
+const { props: imageProps } = getImageProps({
+  src: illustration,
+  alt: 'Uma escavadeira amarela demolindo o painel de tarefas da página inicial do Ritmo.',
+  sizes: 'min(calc(100vw - 32px), 980px, 112vh)',
+  loading: 'eager',
+  fetchPriority: 'high',
+});
 
 export default function Home() {
   return (
@@ -37,12 +17,7 @@ export default function Home() {
       <div className="brand"><span aria-hidden="true">r</span>ritmo</div>
       <h1>Em construção</h1>
       <p>Estamos trabalhando para trazer uma experiencia reformula incrivel para vocês</p>
-      <img
-        src="/demolicao.webp"
-        width="1774"
-        height="887"
-        alt="Uma escavadeira amarela demolindo o painel de tarefas da página inicial do Ritmo."
-      />
+      <img {...imageProps} />
     </main>
   );
 }
